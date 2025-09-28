@@ -1,61 +1,76 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laboratorio #2 - Customizar el Repositorio del Login de Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Introducción
+Se creó un sistema de autenticación en Laravel con laravel/ui, que incluye login, registro y recuperación de contraseña, aplicando el patrón MVC como primera práctica con el framework.
 
-## About Laravel
+## 2. Requisitos Previos
+PHP 8.2 o superior
+Composer 
+Servidor web local (WAMP)
+Base de datos MySQL
+Node.js y NPM
+Visual Studio Code
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 3. Instalación y Configuración
+Los siguientes comandos fueron ejecutados para configurar el proyecto:
+bash
+composer require laravel/ui
+php artisan ui bootstrap --auth
+npm install
+npm run dev
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 4. Estructura MVC
+Modelos: User.php (gestiona datos de usuarios)
+Vistas: login.blade.php, register.blade.php, home.blade.php (con Bootstrap)
+Controladores: AuthController, HomeController
+Rutas: Definidas en web.php
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 5. Base de Datos
+Configuración en archivo .env
+Base de datos creada manualmente en phpMyAdmin
+Migración ejecutada: php artisan migrate
+Tablas creadas: users, password_resets, migrations
 
-## Learning Laravel
+## 6. Resultados
+<img width="1600" height="802" alt="image" src="https://github.com/user-attachments/assets/4e7f13c2-c11c-419e-a572-75b39f45db48" />
+<img width="1600" height="821" alt="image" src="https://github.com/user-attachments/assets/3ccf25c0-8ec1-4ea7-b589-266745f0101c" />
+<img width="1600" height="563" alt="image" src="https://github.com/user-attachments/assets/831dcd2d-fe70-450f-8303-c0bde2f45293" />
+Autenticación: Sistema de login/registro implementado con éxito
+Base de Datos: MySQL configurada y conectada con Laravel
+Interfaz Bootstrap: Vistas responsivas integradas correctamente
+Servidor: Aplicación ejecutándose en http://localhost:8000
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 7. Dificultades y Soluciones
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Problema 1: Versión de PHP incompatible
+Descripción: Laravel estaba utilizando una versión anterior de PHP distinta a la requerida.
+Solución: Modificar los permisos desde la terminal (CMD) para ajustar la versión de PHP.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Problema 2: Restricciones de PowerShell
+Descripción: Al ejecutar npm en PowerShell aparecían restricciones por las políticas de seguridad.
+Solución: Cambiar la política de ejecución mediante el comando:
+powershell
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-## Laravel Sponsors
+Problema 3: Incompatibilidades con Windows
+Descripción: Se generaban errores al usar el comando composer run dev debido a incompatibilidades con Windows.
+Solución: Realizar cambios en el script dev dentro del archivo composer.json hasta que funcionó correctamente.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Problema 4: Problemas de permisos en terminales
+Descripción: Era necesario alternar constantemente entre la terminal de Visual Studio Code y el CMD debido a errores relacionados con permisos.
+Solución: Trabajar de manera combinada en ambas terminales según los inconvenientes presentados.
 
-### Premium Partners
+## 8. Referencias
+https://documentacionlaravel.com/docs/11.x
+https://learn.microsoft.com/es-es/dotnet/core/diagnostics/debug-stackoverflow?tabs=windows
+Chatgpt.com
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 9. Desarrollado por:
+Nombre: Luis Ortega
+Curso: Ingeniería Web
+Instructor: Ing. Irina Fong
+Universidad: Universidad Tecnológica de Panamá
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 10. Fecha de Ejecución
+Laboratorio realizado: 28 de septiembre de 2025
+Fecha de entrega: 29 de septiembre de 2025
